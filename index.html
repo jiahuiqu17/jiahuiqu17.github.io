@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7f4ee">
+  <title>Jiahui Qu</title>
+  <meta name="description" content="Jiahui Qu is a machine learning researcher at the London School of Economics working on LLM reasoning, agent learning, multimodal intelligence and world models.">
+  <meta property="og:title" content="Jiahui Qu">
+  <meta property="og:description" content="Machine learning researcher. LLM reasoning, agent learning, multimodal intelligence and world models.">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://jiahuiqu17.github.io">
+  <meta property="og:image" content="https://jiahuiqu17.github.io/avatar.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://jiahuiqu17.github.io/avatar.png">
+  <link rel="canonical" href="https://jiahuiqu17.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4e8c'/%3E%3Ctext x='16' y='23.5' text-anchor='middle' font-family='Georgia, serif' font-size='22' fill='%23f8f5ee'%3EJ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts.css">
+  <script>document.documentElement.className = 'js';</script>
+  <style>
+    :root {
+      --paper: #fbf9f4;
+      --card: #ffffff;
+      --oat: #f2eee5;
+      --ink: #1d1c19;
+      --soft: #5c5850;
+      --faint: #6e695f;
+      --rule: #e1dbce;
+      --blue: #1f4e8c;
+      --blue-deep: #163a6a;
+      --blue-wash: #e3eaf3;
+      --mark: rgba(31, 78, 140, .2);
+      --display: "Newsreader Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --serif: "Newsreader Text", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    ::selection { background: #cfdcee; }
+
+    /* The page colour, with a faint paper grain over it */
+    html { background-color: var(--paper); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .38  0 0 0 0 .32  0 0 0 0 .22  .62 0 0 0 -.27'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { color: var(--blue-deep); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 3px; }
+    p { margin: 0; }
+
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 32px; }
+    .ic { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .ic.solid { fill: currentColor; stroke: none; }
+
+    .skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; font-size: 14px; z-index: 30; }
+    .skip:focus { left: 8px; }
+
+    /* ---------- Top bar ---------- */
+    .bar { position: sticky; top: 0; z-index: 20; background: rgba(246, 244, 238, .88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+    .bar-in { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+    .brand { font-family: var(--display); font-size: 21px; font-weight: 500; color: var(--ink); letter-spacing: -.005em; }
+    .brand:hover { color: var(--ink); text-decoration: none; }
+    .brand { transition: opacity .18s ease; }
+    .js .bar:not(.past-name) .brand { opacity: 0; pointer-events: none; }
+    .bar nav { display: flex; gap: 30px; font-size: 15px; }
+    .bar nav a { color: var(--soft); }
+    .bar nav a:hover { color: var(--ink); text-decoration: none; }
+
+    /* ---------- Hero ---------- */
+    .hero { display: grid; grid-template-columns: 164px minmax(0, 1fr); column-gap: 52px; align-items: start; padding-top: 68px; padding-bottom: 60px; }
+    .portrait { width: 164px; height: 164px; border-radius: 50%; object-fit: cover; display: block; margin-top: 6px; background: #fff; box-shadow: 0 0 0 1px var(--rule), 0 10px 28px -14px rgba(60, 48, 24, .38); }
+    h1 { font-family: var(--display); font-size: 56px; line-height: 1.02; font-weight: 400; letter-spacing: -.018em; margin: 0 0 20px; }
+    .bio { font-family: var(--serif); font-size: 19.5px; line-height: 1.58; max-width: 34em; text-wrap: pretty; }
+    .bio + .bio { margin-top: 12px; }
+    .bio a { text-decoration: underline; text-decoration-color: rgba(31, 78, 140, .32); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .bio a:hover { text-decoration-color: currentColor; }
+    .hl { background: linear-gradient(to top, var(--mark) 0, var(--mark) 44%, transparent 44%); padding: 0 2px; margin: 0 -2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; white-space: nowrap; }
+    .contact { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; font-size: 15px; }
+    .contact li { display: flex; }
+    .contact a { display: inline-flex; align-items: center; gap: 7px; color: var(--soft); }
+    .contact a:hover { color: var(--blue); text-decoration: none; }
+
+    /* ---------- Sections ---------- */
+    .sec { position: relative; padding-top: 46px; padding-bottom: 46px; }
+    .sec::before { content: ""; position: absolute; top: 0; left: 32px; right: 32px; height: 1px; background: var(--rule); }
+    h2 { font-family: var(--display); font-size: 31px; line-height: 1.15; font-weight: 400; letter-spacing: -.012em; margin: 0 0 22px; }
+
+    /* Rows: an italic label on the left, one line on the right */
+    .rows { list-style: none; margin: 0; padding: 0; }
+    .rows li { display: grid; grid-template-columns: 108px minmax(0, 1fr); column-gap: 16px; align-items: baseline; padding: 5px 0; }
+    .rows time, .rows .when { font-family: var(--serif); font-style: italic; font-size: 15.5px; color: var(--faint); white-space: nowrap; }
+    .rows .what strong, .rows .what a { font-weight: 600; }
+    .rows .what em { font-family: var(--serif); font-style: italic; font-size: 17px; font-weight: 500; }
+    .rows .sub { color: var(--soft); }
+    .rows .rank { color: var(--faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .medal::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; background: #a3a8ad; vertical-align: .06em; }
+    .medal.bronze::before { background: #b47a48; }
+
+    /* ---------- Research ---------- */
+    .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 30px; }
+    .sec-head h2 { margin: 0; }
+    .sec-head .title { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+    .legend { font-size: 13.5px; color: var(--faint); }
+    .seg { display: inline-flex; padding: 3px; border-radius: 8px; background: var(--oat); }
+    .seg button { font: inherit; font-size: 13.5px; line-height: 1; padding: 8px 13px; border: 0; border-radius: 6px; background: transparent; color: var(--soft); cursor: pointer; }
+    .seg button:hover { color: var(--ink); }
+    .seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(60, 48, 24, .14); }
+
+    .pubs { list-style: none; margin: 0; padding: 0; display: grid; row-gap: 34px; }
+    .pub { display: grid; grid-template-columns: 232px minmax(0, 1fr); column-gap: 34px; align-items: center; }
+
+    /* A figure sits on a white plate, like a print mounted on the page */
+    .fig { position: relative; display: grid; place-items: center; width: 232px; height: 132px; padding: 9px; border-radius: 5px; background: var(--card); box-shadow: 0 0 0 1px var(--rule), 0 1px 2px rgba(60, 48, 24, .05), 0 10px 22px -14px rgba(60, 48, 24, .3); cursor: zoom-in; transition: box-shadow .16s ease, transform .16s ease; }
+    .fig img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+    .fig:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px #d6d0c2, 0 2px 4px rgba(60, 48, 24, .06), 0 16px 28px -14px rgba(60, 48, 24, .38); }
+    .pub:target .fig, .pub:target .cover { outline: 2px solid var(--blue); outline-offset: 4px; }
+    .cover { width: 232px; height: 132px; display: grid; place-items: center; text-align: center; padding: 0 18px; border-radius: 5px; background: var(--oat); box-shadow: inset 0 0 0 1px var(--rule); font-family: var(--serif); font-style: italic; font-size: 23px; line-height: 1.2; color: var(--soft); }
+
+    h3 { font-size: 18.5px; line-height: 1.36; font-weight: 600; letter-spacing: -.004em; margin: 0 0 6px; text-wrap: balance; }
+    h3 a { color: inherit; }
+    h3 a:hover { color: var(--blue); text-decoration: none; }
+    .authors { font-size: 15px; line-height: 1.55; color: var(--soft); text-wrap: pretty; }
+    .authors .me { color: var(--ink); font-weight: 600; }
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 11px; }
+    .venue { font-size: 12.5px; font-weight: 600; line-height: 1; letter-spacing: .015em; padding: 5px 8px; border-radius: 3px; background: var(--blue); color: #fff; white-space: nowrap; }
+    .venue.ws { background: transparent; color: var(--blue); box-shadow: inset 0 0 0 1px rgba(31, 78, 140, .45); }
+    .venue.rev { background: var(--oat); color: var(--soft); box-shadow: inset 0 0 0 1px var(--rule); }
+    .role { font-family: var(--serif); font-style: italic; font-size: 15.5px; line-height: 1; color: var(--soft); }
+    .meta a { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; }
+    .meta a .ic { width: 15px; height: 15px; }
+    .meta .gap { flex: none; width: 1px; height: 14px; background: var(--rule); }
+
+    /* ---------- Closing ---------- */
+    .touch { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; }
+    .touch h2 { margin: 0 0 4px; font-size: 27px; }
+    .touch p { color: var(--soft); font-size: 15.5px; }
+    .touch a { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; }
+    footer { border-top: 1px solid var(--rule); padding: 20px 0 26px; }
+    footer p { font-size: 13px; color: var(--faint); }
+
+    /* ---------- Figure viewer ---------- */
+    dialog.viewer { border: 0; padding: 0; background: transparent; max-width: min(1200px, 94vw); max-height: 92vh; }
+    dialog.viewer::backdrop { background: rgba(29, 27, 22, .74); }
+    dialog.viewer img { display: block; max-width: 100%; max-height: 92vh; border-radius: 6px; background: #fff; padding: 16px; cursor: zoom-out; }
+
+    /* ---------- Smaller screens ---------- */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 132px minmax(0, 1fr); column-gap: 34px; padding-top: 48px; padding-bottom: 46px; }
+      .portrait { width: 132px; height: 132px; }
+      h1 { font-size: 46px; }
+      .bio { font-size: 18.5px; }
+      .pub { grid-template-columns: 188px minmax(0, 1fr); column-gap: 26px; }
+      .fig, .cover { width: 188px; height: 108px; }
+      .cover { font-size: 20px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 20px; }
+      .bar-in { height: 52px; }
+      .brand { display: none; }
+      .bar nav { width: 100%; justify-content: space-between; gap: 12px; font-size: 14.5px; }
+      .hero { grid-template-columns: 1fr; row-gap: 22px; padding-top: 32px; padding-bottom: 38px; }
+      .portrait { width: 104px; height: 104px; margin-top: 0; }
+      h1 { font-size: 42px; margin-bottom: 16px; }
+      .bio { font-size: 18px; }
+      .contact { gap: 8px 16px; font-size: 14.5px; }
+      .contact .wide { display: none; }
+      .sec { padding-top: 36px; padding-bottom: 36px; }
+      .sec::before { left: 20px; right: 20px; }
+      h2 { font-size: 28px; margin-bottom: 16px; }
+      .sec-head { margin-bottom: 24px; }
+      .rows li { grid-template-columns: 84px minmax(0, 1fr); column-gap: 12px; }
+      .pubs { row-gap: 36px; }
+      .pub { grid-template-columns: 1fr; row-gap: 16px; }
+      .fig { width: 100%; height: auto; padding: 12px; }
+      .fig img { width: 100%; max-height: none; }
+      .cover { width: 100%; height: 88px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .fig, .brand { transition: none; }
+      .fig:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#news">Skip to content</a>
+
+  <!-- Icons, defined once and reused below -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+    <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/></symbol>
+    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  </svg>
+
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="brand" href="#top">Jiahui Qu</a>
+      <nav aria-label="Sections">
+        <a href="#news">News</a>
+        <a href="#research">Research</a>
+        <a href="#awards">Awards</a>
+        <a href="#background">Background</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== Hero ========== -->
+    <section class="hero wrap" id="top">
+      <img class="portrait" src="avatar.png" alt="Portrait of Jiahui Qu" width="164" height="164">
+
+      <div>
+        <h1>Jiahui Qu</h1>
+
+        <p class="bio">I’m an <a href="https://www.lse.ac.uk/study-at-lse/graduate/msc-financial-statistics" target="_blank" rel="noopener">MSc Financial Statistics</a>
+          student at the London School of Economics, graduating in March 2027. Before LSE I studied
+          Mathematics and Statistics at the University of Edinburgh.</p>
+        <p class="bio">I work on <span class="hl">LLM reasoning</span>, <span class="hl">agent learning</span>,
+          <span class="hl">multimodal intelligence</span> and <span class="hl">world models</span>.</p>
+
+        <ul class="contact">
+          <li><a href="mailto:yan123412347@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>Email</a></li>
+          <li><a href="https://scholar.google.com/citations?user=dISeEloAAAAJ" target="_blank" rel="noopener"><svg class="ic solid"><use href="#i-scholar"/></svg><span><span class="wide">Google </span>Scholar</span></a></li>
+          <li><a href="https://github.com/jiahuiqu17" target="_blank" rel="noopener"><svg class="ic solid"><use href="#i-github"/></svg>GitHub</a></li>
+          <li><a href="https://www.kaggle.com/qujiahui" target="_blank" rel="noopener"><svg class="ic"><use href="#i-trophy"/></svg>Kaggle</a></li>
+          <li><a href="https://x.com/Yanmo3d" target="_blank" rel="noopener" aria-label="X"><svg class="ic solid" style="width:14px;height:14px"><use href="#i-x"/></svg></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== News ========== -->
+    <section class="sec wrap" id="news">
+      <h2>News</h2>
+      <ol class="rows">
+        <li><time datetime="2026-12">2026.12</time>
+          <span class="what"><a href="#keep-a-branch">Keep a Branch</a>, <a href="#atlasrec">ATLASRec</a>
+            and <a href="#piper">PIPER</a> <span class="sub">accepted to ICLR 2027</span></span></li>
+        <li><time datetime="2026-12">2026.12</time>
+          <span class="what"><a href="#rti">Residual Thinking Injection</a> <span class="sub">accepted to AAAI 2027</span></span></li>
+        <li><time datetime="2026-11">2026.11</time>
+          <span class="what"><a href="#vera">VERA</a> <span class="sub">accepted to Findings of EACL 2027</span></span></li>
+        <li><time datetime="2026-11">2026.11</time>
+          <span class="what"><strong>Silver medal</strong> <span class="sub">in ARC Prize 2026 on ARC-AGI-3</span></span></li>
+        <li><time datetime="2026-05">2026.05</time>
+          <span class="what"><a href="#calibrate">Calibrate Once, Choose the Beam</a> <span class="sub">accepted to two ICML 2026 workshops</span></span></li>
+      </ol>
+    </section>
+
+    <!-- ========== Research ========== -->
+    <section class="sec wrap" id="research">
+      <div class="sec-head">
+        <div class="title">
+          <h2>Research</h2>
+          <span class="legend">* equal contribution, † corresponding author</span>
+        </div>
+        <div class="seg" role="group" aria-label="Filter papers">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="lead" aria-pressed="false">First or corresponding author</button>
+        </div>
+      </div>
+
+      <!--
+        HOW TO ADD A PAPER
+        Copy one <li class="pub"> block. Add data-lead to the <li> if you are first or corresponding author.
+        Venue badge: class="venue" for a conference, "venue ws" for a workshop, "venue rev" while under review.
+
+        HOW TO GIVE A PAPER A FIGURE
+        Put the image next to index.html, then replace the cover
+          <div class="cover">Keep a Branch</div>
+        with
+          <a class="fig" href="fig-NAME.png" target="_blank" rel="noopener"><img src="fig-NAME.png" alt="Short description"></a>
+      -->
+      <ol class="pubs">
+
+        <li class="pub" id="keep-a-branch" data-lead>
+          <a class="fig" href="fig-keep-a-branch.png" target="_blank" rel="noopener"><img src="fig-keep-a-branch.png" alt="One search layer, and how the width to keep is chosen" width="1400" height="740"></a>
+          <div>
+            <h3>Keep a Branch: Completion-Aware Width Control for Verifier-Guided Reasoning</h3>
+            <p class="authors"><span class="me">Jiahui Qu</span>, Jiayu Fang, Xuanbo Su, Tiyao Liu, Yifang Qin, Yudi Cao, Boyang Zheng</p>
+            <p class="meta"><span class="venue">ICLR 2027</span><span class="role">First author</span></p>
+          </div>
+        </li>
+
+        <li class="pub" id="atlasrec" data-lead>
+          <div class="cover">ATLASRec</div>
+          <div>
+            <h3>ATLASRec: Language-Grounded Multi-Horizon Successor Dynamics for Sequential Recommendation</h3>
+            <p class="authors">Jiayu Fang, <span class="me">Jiahui Qu</span>†, Xuan Li, Yuhan Wu</p>
+            <p class="meta"><span class="venue">ICLR 2027</span><span class="role">Corresponding author</span></p>
+          </div>
+        </li>
+
+        <li class="pub" id="piper">
+          <a class="fig" href="fig-piper.png" target="_blank" rel="noopener"><img src="fig-piper.png" alt="Overview of the PIPER framework" width="1400" height="673"></a>
+          <div>
+            <h3>PIPER: Multi-Conformer Reasoning with Physics-Informed Regularization for RNA–Ligand Interaction Prediction</h3>
+            <p class="authors">Tiyao Liu, Shudong Wang, Ke He, <span class="me">Jiahui Qu</span>, Zhiyuan Zhao, Shuang Wang, Yuanyuan Zhang, Tongmao Ma</p>
+            <p class="meta"><span class="venue">ICLR 2027</span></p>
+          </div>
+        </li>
+
+        <li class="pub" id="rti">
+          <a class="fig" href="fig-rti.png" target="_blank" rel="noopener"><img src="fig-rti.png" alt="Soft Thinking compared with Residual Thinking Injection" width="1400" height="571"></a>
+          <div>
+            <h3><a href="https://arxiv.org/pdf/2612.14564" target="_blank" rel="noopener">Residual Thinking Injection: Rethinking Soft Token Signals for LLM Reasoning Enhancement</a></h3>
+            <p class="authors">Xuanbo Su*, Hao Luo*, Tao Zhu*†, Guangyuan Dong*, <span class="me">Jiahui Qu</span>, Kaijie Chen, Xueyang Kang, Yeqiang Wang, Ling Huang†</p>
+            <p class="meta"><span class="venue">AAAI 2027</span><span class="gap"></span>
+              <a href="https://arxiv.org/pdf/2612.14564" target="_blank" rel="noopener"><svg class="ic"><use href="#i-paper"/></svg>Paper</a>
+              <a href="https://github.com/TomySu404/ResidualThinking_Injection" target="_blank" rel="noopener"><svg class="ic"><use href="#i-code"/></svg>Code</a></p>
+          </div>
+        </li>
+
+        <li class="pub" id="vera" data-lead>
+          <a class="fig" href="fig-vera.png" target="_blank" rel="noopener"><img src="fig-vera.png" alt="Overview of the VERA gate" width="1400" height="594"></a>
+          <div>
+            <h3>VERA: Anchor-Consistency Verification for Robust Reward Signals in Reinforcement Learning from Verifiable Rewards</h3>
+            <p class="authors">Jiayu Fang, Hongwei Ma, <span class="me">Jiahui Qu</span>†, Tiyao Liu, Wuqing Yu</p>
+            <p class="meta"><span class="venue">Findings of EACL 2027</span><span class="role">Corresponding author</span></p>
+          </div>
+        </li>
+
+        <!-- In double-blind review. Keep the venue name off the page until it is accepted. -->
+        <li class="pub" id="after-rejection" data-lead>
+          <a class="fig" href="fig-after-rejection.png" target="_blank" rel="noopener"><img src="fig-after-rejection.png" alt="How HARC decides what to release after a claim is rejected" width="1400" height="568"></a>
+          <div>
+            <h3>After Rejection: Separating Claim Revision from <span style="white-space:nowrap">Re-admission</span> in Long-Form Factual Generation</h3>
+            <p class="authors"><span class="me">Jiahui Qu</span>, Yudi Cao, Shizhao Xiong, Boyang Zheng, Yifang Qin, Jiayu Fang, Jiayuan Di, Zonghao Ying, Tiyao Liu, Xuanbo Su</p>
+            <p class="meta"><span class="venue rev">Under review</span><span class="role">First author</span></p>
+          </div>
+        </li>
+
+        <li class="pub" id="calibrate" data-lead>
+          <a class="fig" href="fig-calibrate.png" target="_blank" rel="noopener"><img src="fig-calibrate.png" alt="Design map relating pruning precision, horizon and beam width" width="1400" height="349"></a>
+          <div>
+            <h3><a href="https://openreview.net/forum?id=8fUtM5b7QV" target="_blank" rel="noopener">Calibrate Once, Choose the Beam: A Pre-Deployment Compute-Allocation Rule for Same-LM Multimodal Search</a></h3>
+            <p class="authors"><span class="me">Jiahui Qu</span>, Yifang Qin, Boyang Zheng, Ziyi Zhou</p>
+            <p class="meta"><span class="venue ws">ICML 2026 Workshop, SCALE</span><span class="role">First author</span><span class="gap"></span>
+              <a href="https://openreview.net/forum?id=8fUtM5b7QV" target="_blank" rel="noopener"><svg class="ic"><use href="#i-paper"/></svg>Paper</a>
+              <a href="https://openreview.net/forum?id=DQWtfGa84b" target="_blank" rel="noopener"><svg class="ic"><use href="#i-paper"/></svg>Companion paper at LM4Plan</a></p>
+          </div>
+        </li>
+
+      </ol>
+    </section>
+
+    <!-- ========== Awards ========== -->
+    <section class="sec wrap" id="awards">
+      <h2>Awards</h2>
+      <ul class="rows">
+        <li><span class="when">Kaggle</span>
+          <span class="what"><a href="https://www.kaggle.com/qujiahui" target="_blank" rel="noopener">Competitions Expert</a><span class="sub">,
+            ranked 1,375 of 231,434 in December 2026</span></span></li>
+        <li><span class="when"><span class="medal">Silver</span></span>
+          <span class="what"><strong>ARC Prize 2026</strong> <span class="rank">207 of 4,923</span><span class="sub">,</span>
+            <strong>Kaggriculture</strong> <span class="rank">295 of 10,148</span><span class="sub">,</span>
+            <strong>GoDaddy Microbusiness Density Forecasting</strong> <span class="rank">106 of 3,547</span></span></li>
+        <li><span class="when"><span class="medal bronze">Bronze</span></span>
+          <span class="what"><strong>Biohub Cell Tracking During Development</strong> <span class="rank">259 of 3,947</span><span class="sub">,</span>
+            <strong>Pokémon PTCG AI Battle Challenge</strong> <span class="rank">499 of 6,807</span></span></li>
+        <li><span class="when">2025</span>
+          <span class="what"><strong>LSE Annual Scholarship</strong></span></li>
+        <li><span class="when">2023, 2024</span>
+          <span class="what"><strong>Undergraduate Vacation Scholarship</strong><span class="sub">, University of Edinburgh</span></span></li>
+        <li><span class="when">2023</span>
+          <span class="what"><strong>Edinburgh Leadership Award</strong></span></li>
+      </ul>
+    </section>
+
+    <!-- ========== Background ========== -->
+    <section class="sec wrap" id="background">
+      <h2>Background</h2>
+      <ul class="rows">
+        <li><span class="when">2025 – 2027</span>
+          <span class="what"><strong>MSc Financial Statistics</strong><span class="sub">, London School of Economics and Political Science</span></span></li>
+        <li><span class="when">2021 – 2025</span>
+          <span class="what"><strong>BSc (Hons) Mathematics and Statistics</strong><span class="sub">, University of Edinburgh, with an exchange year at City University of Hong Kong</span></span></li>
+        <li><span class="when">2023, 2024</span>
+          <span class="what"><strong>Funded research projects</strong> <span class="sub">at Edinburgh, on moments of random matrices and on Hoeffding’s D-test for independence</span></span></li>
+        <li><span class="when">2022, 2024</span>
+          <span class="what"><strong>Quantitative research internships</strong> <span class="sub">at Guotai Junan Securities and Guoyuan Securities</span></span></li>
+        <li><span class="when">Service</span>
+          <span class="what"><strong>Reviewer</strong> <span class="sub">for ICLR 2027 and ICASSP 2027</span></span></li>
+        <li><span class="when">Software</span>
+          <span class="what"><a href="https://ynotesapp.com" target="_blank" rel="noopener">YNotes</a><span class="sub">,
+            an AI notebook for iPad on the App Store, and</span>
+            <a href="https://github.com/jiahuiqu17/paper-signal" target="_blank" rel="noopener">Paper Signal</a><span class="sub">,
+            open-source Agent Skills with <span id="ps-stars">110</span> stars on GitHub</span></span></li>
+        <li><span class="when">Writing</span>
+          <span class="what"><em>Asymptote</em><span class="sub">, a novel in Chinese published in 2026 under the pen name Yanchi</span></span></li>
+      </ul>
+    </section>
+
+    <!-- ========== Get in touch ========== -->
+    <section class="sec wrap" id="contact">
+      <div class="touch">
+        <div>
+          <h2>Get in touch</h2>
+          <p>If you are interested in my research or would like to work together, please email me.</p>
+        </div>
+        <a href="mailto:yan123412347@gmail.com">yan123412347@gmail.com<svg class="ic"><use href="#i-arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>© 2026 Jiahui Qu. Last updated December 2026.</p></div>
+  </footer>
+
+  <dialog class="viewer" aria-label="Figure"><img alt=""></dialog>
+
+  <script>
+    // The name in the top bar shows once the large name has scrolled out of view
+    (function () {
+      var bar = document.querySelector('.bar'), name = document.querySelector('h1');
+      if (!bar || !name) return;
+      if (!('IntersectionObserver' in window)) { bar.classList.add('past-name'); return; }
+      new IntersectionObserver(function (entries) {
+        bar.classList.toggle('past-name', !entries[0].isIntersecting);
+      }, { rootMargin: '-58px 0px 0px 0px' }).observe(name);
+    })();
+
+    // Filter: all papers, or the ones where I am first or corresponding author
+    (function () {
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.seg button'));
+      var pubs = Array.prototype.slice.call(document.querySelectorAll('.pub'));
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var lead = b.getAttribute('data-filter') === 'lead';
+          pubs.forEach(function (p) { p.hidden = lead && !p.hasAttribute('data-lead'); });
+          buttons.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        });
+      });
+    })();
+
+    // Figures open in a viewer on the page. Without scripts they open in a new tab.
+    (function () {
+      var viewer = document.querySelector('dialog.viewer');
+      if (!viewer || !viewer.showModal) return;
+      var img = viewer.querySelector('img');
+      Array.prototype.forEach.call(document.querySelectorAll('a.fig'), function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          img.src = a.getAttribute('href');
+          img.alt = a.querySelector('img').alt;
+          viewer.showModal();
+        });
+      });
+      viewer.addEventListener('click', function () { viewer.close(); });
+    })();
+
+    // Star count for Paper Signal. The number written in the page is the floor;
+    // a higher live count from GitHub replaces it.
+    (function () {
+      var el = document.getElementById('ps-stars');
+      if (!el || !window.fetch) return;
+      var floor = parseInt(el.textContent, 10) || 0;
+      fetch('https://api.github.com/repos/jiahuiqu17/paper-signal')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (d && typeof d.stargazers_count === 'number' && d.stargazers_count > floor) {
+            el.textContent = d.stargazers_count.toLocaleString('en-US');
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>
